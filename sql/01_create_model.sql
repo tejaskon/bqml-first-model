@@ -4,12 +4,10 @@ OPTIONS (
   input_label_cols = ['label']
 ) AS
 SELECT
-  IF(totals.transactions IS NULL, 0, 1) AS label,
-  IFNULL(device.operatingSystem, '') AS os,
-  device.isMobile AS is_mobile,
-  IFNULL(geoNetwork.country, '') AS country,
-  IFNULL(totals.pageviews, 0) AS pageviews
+  label,
+  os,
+  is_mobile,
+  country,
+  pageviews
 FROM
-  `bigquery-public-data.google_analytics_sample.ga_sessions_*`
-WHERE
-  _TABLE_SUFFIX BETWEEN '20160801' AND '20170630';
+  `bqml_lab.train_sessions`;

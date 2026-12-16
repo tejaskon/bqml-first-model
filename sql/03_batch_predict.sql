@@ -13,14 +13,12 @@ FROM
       SELECT
         fullVisitorId,
         visitId,
-        IFNULL(device.operatingSystem, '') AS os,
-        device.isMobile AS is_mobile,
-        IFNULL(geoNetwork.country, '') AS country,
-        IFNULL(totals.pageviews, 0) AS pageviews
+        os,
+        is_mobile,
+        country,
+        pageviews
       FROM
-        `bigquery-public-data.google_analytics_sample.ga_sessions_*`
-      WHERE
-        _TABLE_SUFFIX BETWEEN '20170701' AND '20170801'
+        `bqml_lab.eval_sessions`
     )
   ),
   UNNEST(predicted_label_probs) AS prob
